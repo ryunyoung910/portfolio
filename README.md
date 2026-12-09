@@ -9,12 +9,12 @@
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Noto+Serif+KR:wght@300;400;500&family=Pretendard:wght@300;400;500&display=swap" rel="stylesheet">
   <style>
     :root {
-      --bg-color: #ECEAE4;
-      --surface-color: #E3E0D8;
-      --text-main: #181818;
-      --text-sub: #55524D;
-      --accent-color: #7A6F66;
-      --border-color: #D2CEC4;
+      --bg-color: #FFFFFF;
+      --surface-color: #F7F7F7;
+      --text-main: #111111;
+      --text-sub: #666666;
+      --accent-color: #111111;
+      --border-color: #E5E5E5;
     }
 
     * {
@@ -42,7 +42,7 @@
       position: sticky;
       top: 0;
       z-index: 100;
-      background-color: rgba(236, 234, 228, 0.92);
+      background-color: rgba(255, 255, 255, 0.94);
       backdrop-filter: blur(6px);
       border-bottom: 1px solid var(--border-color);
       padding: 20px 0;
@@ -87,7 +87,7 @@
     }
 
     nav a:hover {
-      color: var(--accent-color);
+      color: var(--text-main);
       text-decoration: underline;
       text-underline-offset: 4px;
     }
@@ -106,12 +106,11 @@
       font-size: 0.9rem;
       font-weight: 600;
       letter-spacing: 0.18em;
-      color: var(--accent-color);
+      color: var(--text-sub);
       margin-bottom: 40px;
       text-transform: uppercase;
     }
 
-    /* 1. HOME */
     #home {
       padding-top: 64px;
     }
@@ -161,7 +160,6 @@
       text-align: right;
     }
 
-    /* 2. WORKS */
     .works-list {
       display: flex;
       flex-direction: column;
@@ -193,7 +191,7 @@
     .work-number {
       font-family: 'Cormorant Garamond', serif;
       font-size: 0.9rem;
-      color: var(--accent-color);
+      color: var(--text-sub);
       letter-spacing: 0.1em;
       margin-bottom: 8px;
     }
@@ -219,7 +217,6 @@
       font-weight: 300;
     }
 
-    /* 3. ABOUT */
     .about-grid {
       display: grid;
       grid-template-columns: 1fr 1.8fr;
@@ -228,7 +225,7 @@
 
     .about-theme-label {
       font-size: 0.85rem;
-      color: var(--accent-color);
+      color: var(--text-sub);
       margin-bottom: 8px;
       font-weight: 500;
     }
@@ -245,7 +242,6 @@
       margin-bottom: 18px;
     }
 
-    /* 4. EXHIBITIONS */
     .cv-list {
       list-style: none;
     }
@@ -256,7 +252,7 @@
       gap: 16px;
       padding: 12px 0;
       font-size: 0.94rem;
-      border-bottom: 1px solid rgba(210, 206, 196, 0.6);
+      border-bottom: 1px solid var(--border-color);
     }
 
     .cv-year {
@@ -265,7 +261,6 @@
       color: var(--text-sub);
     }
 
-    /* 5. CONTACT */
     .contact-box {
       display: flex;
       flex-direction: column;
@@ -276,14 +271,14 @@
     .contact-link {
       color: var(--text-main);
       text-decoration: none;
-      border-bottom: 1px solid var(--accent-color);
+      border-bottom: 1px solid var(--text-main);
       padding-bottom: 2px;
       width: fit-content;
-      transition: color 0.2s ease;
+      transition: opacity 0.2s ease;
     }
 
     .contact-link:hover {
-      color: var(--accent-color);
+      opacity: 0.6;
     }
 
     footer {
@@ -341,7 +336,6 @@
   </header>
 
   <main>
-    <!-- 1. HOME -->
     <section id="home">
       <div class="home-intro">
         <h1 class="artist-name-kr">김륜영</h1>
@@ -350,20 +344,18 @@
       </div>
 
       <figure class="featured-artwork">
-        <img src="E626ECB7-464C-419D-9D78-9DE2B09B7827.jpeg" alt="무제 (모순의 궤적 I)">
+        <img src="IMG_3105.jpeg" alt="무제 (모순의 궤적 I)">
         <figcaption class="featured-caption">무제 (모순의 궤적 I), 2026, Oil on Wood Panel, 145.5 × 178.8 cm</figcaption>
       </figure>
     </section>
 
-    <!-- 2. WORKS -->
     <section id="works">
       <h2 class="section-title">WORKS</h2>
 
       <div class="works-list">
-        <!-- 작품 1 -->
         <article class="work-item">
           <div class="work-image-wrap">
-            <img src="E626ECB7-464C-419D-9D78-9DE2B09B7827.jpeg" alt="무제 (모순의 궤적 I)">
+            <img src="IMG_3105.jpeg" alt="무제 (모순의 궤적 I)">
           </div>
           <div class="work-info">
             <p class="work-number">01</p>
@@ -373,10 +365,9 @@
           </div>
         </article>
 
-        <!-- 작품 2 -->
         <article class="work-item">
           <div class="work-image-wrap">
-            <img src="B7CFCDF1-73E0-4AE4-BD2A-4211DA831960.jpeg" alt="무제 (모순의 궤적 II)">
+            <img src="IMG_3106.jpeg" alt="무제 (모순의 궤적 II)">
           </div>
           <div class="work-info">
             <p class="work-number">02</p>
@@ -386,10 +377,9 @@
           </div>
         </article>
 
-        <!-- 작품 3 -->
         <article class="work-item">
           <div class="work-image-wrap">
-            <img src="36310425-EA8B-468E-ACD3-5368591295C7.jpeg" alt="무제 (모순의 궤적 III)">
+            <img src="IMG_3107.jpeg" alt="무제 (모순의 궤적 III)">
           </div>
           <div class="work-info">
             <p class="work-number">03</p>
@@ -399,10 +389,9 @@
           </div>
         </article>
 
-        <!-- 작품 4 -->
         <article class="work-item">
           <div class="work-image-wrap">
-            <img src="3AA96AAC-4513-422B-A655-483D36F096F8.jpeg" alt="무제 (모순의 궤적 IV)">
+            <img src="IMG_3110.jpeg" alt="무제 (모순의 궤적 IV)">
           </div>
           <div class="work-info">
             <p class="work-number">04</p>
@@ -412,10 +401,9 @@
           </div>
         </article>
 
-        <!-- 작품 5 -->
         <article class="work-item">
           <div class="work-image-wrap">
-            <img src="07078C62-EEF0-40AD-82BB-C7215674E377.jpeg" alt="무제 (모순의 궤적 V)">
+            <img src="IMG_3227.jpeg" alt="무제 (모순의 궤적 V)">
           </div>
           <div class="work-info">
             <p class="work-number">05</p>
@@ -427,7 +415,6 @@
       </div>
     </section>
 
-    <!-- 3. ABOUT -->
     <section id="about">
       <h2 class="section-title">ABOUT</h2>
       <div class="about-grid">
@@ -442,7 +429,6 @@
       </div>
     </section>
 
-    <!-- 4. EXHIBITIONS -->
     <section id="exhibitions">
       <h2 class="section-title">EXHIBITIONS</h2>
       <ul class="cv-list">
@@ -457,7 +443,6 @@
       </ul>
     </section>
 
-    <!-- 5. CONTACT -->
     <section id="contact">
       <h2 class="section-title">CONTACT</h2>
       <div class="contact-box">
