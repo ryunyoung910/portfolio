@@ -9,12 +9,12 @@
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Noto+Serif+KR:wght@300;400;500&family=Pretendard:wght@300;400;500&display=swap" rel="stylesheet">
   <style>
     :root {
-      --bg-color: #ECEAE4;
-      --surface-color: #E3E0D8;
-      --text-main: #181818;
-      --text-sub: #55524D;
-      --accent-color: #7A6F66;
-      --border-color: #D2CEC4;
+      --bg-color: #FFFFFF;
+      --surface-color: #F7F7F7;
+      --text-main: #111111;
+      --text-sub: #666666;
+      --accent-color: #111111;
+      --border-color: #E5E5E5;
     }
 
     * {
@@ -42,7 +42,7 @@
       position: sticky;
       top: 0;
       z-index: 100;
-      background-color: rgba(236, 234, 228, 0.92);
+      background-color: rgba(255, 255, 255, 0.94);
       backdrop-filter: blur(6px);
       border-bottom: 1px solid var(--border-color);
       padding: 20px 0;
@@ -87,7 +87,7 @@
     }
 
     nav a:hover {
-      color: var(--accent-color);
+      color: var(--text-main);
       text-decoration: underline;
       text-underline-offset: 4px;
     }
@@ -106,7 +106,7 @@
       font-size: 0.9rem;
       font-weight: 600;
       letter-spacing: 0.18em;
-      color: var(--accent-color);
+      color: var(--text-sub);
       margin-bottom: 40px;
       text-transform: uppercase;
     }
@@ -191,7 +191,7 @@
     .work-number {
       font-family: 'Cormorant Garamond', serif;
       font-size: 0.9rem;
-      color: var(--accent-color);
+      color: var(--text-sub);
       letter-spacing: 0.1em;
       margin-bottom: 8px;
     }
@@ -225,7 +225,7 @@
 
     .about-theme-label {
       font-size: 0.85rem;
-      color: var(--accent-color);
+      color: var(--text-sub);
       margin-bottom: 8px;
       font-weight: 500;
     }
@@ -252,7 +252,7 @@
       gap: 16px;
       padding: 12px 0;
       font-size: 0.94rem;
-      border-bottom: 1px solid rgba(210, 206, 196, 0.6);
+      border-bottom: 1px solid var(--border-color);
     }
 
     .cv-year {
@@ -271,14 +271,14 @@
     .contact-link {
       color: var(--text-main);
       text-decoration: none;
-      border-bottom: 1px solid var(--accent-color);
+      border-bottom: 1px solid var(--text-main);
       padding-bottom: 2px;
       width: fit-content;
-      transition: color 0.2s ease;
+      transition: opacity 0.2s ease;
     }
 
     .contact-link:hover {
-      color: var(--accent-color);
+      opacity: 0.6;
     }
 
     footer {
