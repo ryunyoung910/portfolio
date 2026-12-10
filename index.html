@@ -6,17 +6,16 @@
   <title>김륜영 | KIM RYUNYOUNG</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Noto+Sans+KR:wght@300;400;500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+KR:wght@300;400;500;700&display=swap" rel="stylesheet">
   <style>
     :root {
-      --bg-outer: #FFFFFF;
-      --panel-dark: #151515;
-      --panel-green: #16221C;
-      --text-white: #F5F5F5;
-      --text-muted: #9A9A9A;
-      --text-dim: #6E6E6E;
-      --accent-yellow: #F2E34C;
-      --radius-bento: 16px;
+      --bg-color: #FFFFFF;
+      --surface-light: #F8F8F8;
+      --text-main: #111111;
+      --text-sub: #777777;
+      --text-light: #999999;
+      --border-color: #EEEEEE;
+      --sidebar-width: 210px;
     }
 
     * {
@@ -25,466 +24,371 @@
       padding: 0;
     }
 
-    html, body {
-      height: 100%;
-      background-color: var(--bg-outer);
-      color: var(--text-white);
+    html {
+      scroll-behavior: smooth;
+      background-color: var(--bg-color);
+      color: var(--text-main);
       font-family: 'Inter', 'Noto Sans KR', -apple-system, BlinkMacSystemFont, sans-serif;
       word-break: keep-all;
       -webkit-font-smoothing: antialiased;
     }
 
-    /* Main Bento Container */
-    .bento-shell {
-      min-height: 100vh;
-      padding: 12px;
-      display: grid;
-      grid-template-columns: 1.05fr 0.95fr;
-      gap: 10px;
+    body {
+      background-color: var(--bg-color);
+      color: var(--text-main);
     }
 
-    /* Left Artwork Panel (No Cropping) */
-    .left-panel {
-      position: relative;
-      border-radius: var(--radius-bento);
-      overflow: hidden;
-      background-color: #141414;
-      min-height: 540px;
-      padding: 20px 22px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      gap: 16px;
-    }
-
-    .left-top-bar {
-      position: relative;
-      z-index: 2;
+    /* Top Bar */
+    .top-header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 58px;
+      background-color: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(6px);
       display: flex;
       justify-content: space-between;
       align-items: center;
-      gap: 12px;
+      padding: 0 32px;
+      z-index: 100;
     }
 
-    .studio-wordmark {
+    .site-logo {
       font-size: 0.92rem;
-      font-weight: 500;
-      letter-spacing: -0.02em;
-      color: #FFFFFF;
-      text-decoration: none;
-    }
-
-    .studio-wordmark span {
-      opacity: 0.6;
-      font-weight: 400;
-    }
-
-    .glass-pill-btn {
-      background: rgba(255, 255, 255, 0.12);
-      backdrop-filter: blur(10px);
-      -webkit-backdrop-filter: blur(10px);
-      border: 1px solid rgba(255, 255, 255, 0.16);
-      color: #EFEFEF;
-      font-size: 0.7rem;
-      font-weight: 500;
-      padding: 6px 11px;
-      border-radius: 7px;
-      cursor: pointer;
-      transition: background 0.2s ease;
-    }
-
-    .glass-pill-btn:hover {
-      background: rgba(255, 255, 255, 0.22);
-    }
-
-    .artwork-stage {
-      flex: 1;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      min-height: 0;
-      width: 100%;
-    }
-
-    .left-bg-img {
-      max-width: 100%;
-      max-height: 68vh;
-      width: auto;
-      height: auto;
-      object-fit: contain;
-      border-radius: 3px;
-      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.5);
-      transition: opacity 0.3s ease;
-    }
-
-    .left-bottom-bar {
-      position: relative;
-      z-index: 2;
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-end;
-      gap: 14px;
-      border-top: 1px solid rgba(255, 255, 255, 0.08);
-      padding-top: 14px;
-    }
-
-    .active-work-caption {
-      display: flex;
-      flex-direction: column;
-      gap: 2px;
-    }
-
-    .active-work-index {
-      font-size: 0.66rem;
-      letter-spacing: 0.08em;
-      color: rgba(255, 255, 255, 0.55);
-      text-transform: uppercase;
-    }
-
-    .active-work-title {
-      font-size: 0.94rem;
-      font-weight: 500;
-      color: #FFFFFF;
-      letter-spacing: -0.015em;
-    }
-
-    .active-work-meta {
-      font-size: 0.72rem;
-      color: rgba(255, 255, 255, 0.68);
-    }
-
-    .work-switcher {
-      display: flex;
-      gap: 5px;
-      flex-shrink: 0;
-    }
-
-    .thumb-btn {
-      width: 28px;
-      height: 28px;
-      border-radius: 6px;
-      border: 1px solid rgba(255, 255, 255, 0.18);
-      background: rgba(255, 255, 255, 0.06);
-      color: #DDDDDD;
-      font-size: 0.68rem;
-      font-weight: 500;
-      cursor: pointer;
-      transition: all 0.2s ease;
-    }
-
-    .thumb-btn.active,
-    .thumb-btn:hover {
-      background: var(--accent-yellow);
-      color: #111111;
-      border-color: var(--accent-yellow);
-    }
-
-    /* Right Column Stack */
-    .right-column {
-      display: grid;
-      grid-template-rows: auto 1fr;
-      gap: 10px;
-    }
-
-    /* Top Dark Editorial Card */
-    .right-top-card {
-      background-color: var(--panel-dark);
-      border-radius: var(--radius-bento);
-      padding: 22px 24px 24px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      gap: 20px;
-    }
-
-    .top-card-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-start;
-      gap: 18px;
-    }
-
-    .intro-summary {
-      max-width: 440px;
-      font-size: 0.79rem;
-      line-height: 1.65;
-      color: #CCCCCC;
-      font-weight: 300;
-    }
-
-    .intro-summary p + p {
-      margin-top: 10px;
-    }
-
-    .badge-group {
-      display: flex;
-      align-items: center;
-      gap: 5px;
-      flex-shrink: 0;
-    }
-
-    .badge-yellow {
-      width: 36px;
-      height: 36px;
-      border-radius: 9px;
-      background-color: var(--accent-yellow);
-      color: #111111;
       font-weight: 700;
-      font-size: 0.78rem;
-      display: flex;
-      align-items: center;
-      justify-content: center;
+      letter-spacing: 0.04em;
+      color: var(--text-main);
       text-decoration: none;
+      text-transform: uppercase;
     }
 
-    .badge-dark {
-      height: 36px;
-      padding: 0 11px;
-      border-radius: 9px;
-      background-color: #242424;
-      border: 1px solid #303030;
-      color: #E5E5E5;
+    .top-utility {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      font-size: 0.68rem;
+      font-weight: 500;
+      letter-spacing: 0.06em;
+      color: var(--text-sub);
+    }
+
+    .top-utility a,
+    .top-utility button {
+      background: none;
+      border: none;
+      font-family: inherit;
+      font-size: inherit;
+      font-weight: inherit;
+      letter-spacing: inherit;
+      color: var(--text-sub);
+      text-decoration: none;
+      cursor: pointer;
+      transition: color 0.2s ease;
+    }
+
+    .top-utility a:hover,
+    .top-utility button:hover {
+      color: var(--text-main);
+    }
+
+    /* Left Fixed Sidebar Navigation */
+    .side-nav {
+      position: fixed;
+      top: 78px;
+      left: 32px;
+      width: calc(var(--sidebar-width) - 32px);
+      z-index: 90;
+    }
+
+    .side-nav ul {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+    }
+
+    .side-nav a {
+      text-decoration: none;
       font-size: 0.72rem;
       font-weight: 500;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      cursor: pointer;
-      text-decoration: none;
-      transition: background 0.2s ease;
-    }
-
-    .badge-dark:hover {
-      background-color: #323232;
-    }
-
-    /* Spec Table */
-    .meta-table {
-      display: grid;
-      grid-template-columns: 96px 1fr;
-      row-gap: 5px;
-      column-gap: 14px;
-      font-size: 0.66rem;
-      letter-spacing: 0.04em;
+      letter-spacing: 0.05em;
+      color: var(--text-sub);
       text-transform: uppercase;
+      transition: color 0.2s ease;
     }
 
-    .meta-key {
-      color: var(--text-dim);
+    .side-nav a:hover,
+    .side-nav a.active {
+      color: var(--text-main);
+      font-weight: 600;
     }
 
-    .meta-val {
-      color: #C4C4C4;
+    /* Main Content Area (Right of Sidebar) */
+    .main-container {
+      margin-left: var(--sidebar-width);
+      padding: 74px 48px 100px 16px;
+      max-width: 1280px;
     }
 
-    .editorial-headline {
-      margin-top: 2px;
-    }
-
-    .editorial-headline h1 {
-      font-size: 1.12rem;
-      font-weight: 500;
-      color: #FFFFFF;
-      letter-spacing: -0.02em;
-      margin-bottom: 3px;
-    }
-
-    .editorial-headline p {
-      font-size: 1.04rem;
-      font-weight: 400;
-      color: #9E9E9E;
-      letter-spacing: -0.02em;
-      line-height: 1.35;
-    }
-
-    /* Bottom Right Deep Green Panel */
-    .right-bottom-card {
-      background-color: var(--panel-green);
-      border-radius: var(--radius-bento);
-      padding: 20px 22px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      gap: 16px;
+    /* Hero Slider Banner */
+    .hero-banner {
       position: relative;
+      width: 100%;
+      height: 58vh;
+      min-height: 380px;
+      max-height: 540px;
+      background-color: #161616;
       overflow: hidden;
-    }
-
-    .bottom-card-head {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-    }
-
-    .bottom-card-label {
-      font-size: 0.68rem;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      color: #8DA397;
-    }
-
-    .mini-grid {
-      display: grid;
-      grid-template-columns: repeat(5, 1fr);
-      gap: 8px;
-      align-items: center;
-    }
-
-    .mini-item {
-      cursor: pointer;
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-      opacity: 0.72;
-      transition: opacity 0.2s ease, transform 0.2s ease;
-    }
-
-    .mini-item.active,
-    .mini-item:hover {
-      opacity: 1;
-      transform: translateY(-2px);
-    }
-
-    .mini-thumb-box {
-      aspect-ratio: 1 / 1;
-      border-radius: 7px;
-      padding: 4px;
-      overflow: hidden;
-      background-color: #0E1511;
-      border: 1.5px solid transparent;
       display: flex;
       align-items: center;
       justify-content: center;
+      margin-bottom: 84px;
     }
 
-    .mini-item.active .mini-thumb-box {
-      border-color: var(--accent-yellow);
-    }
-
-    .mini-thumb-box img {
+    .hero-slide-img {
       max-width: 100%;
       max-height: 100%;
       width: auto;
       height: auto;
       object-fit: contain;
-      display: block;
+      transition: opacity 0.35s ease;
+      cursor: zoom-in;
     }
 
-    .mini-num {
-      font-size: 0.65rem;
-      color: #9CB3A6;
+    .hero-overlay-text {
+      position: absolute;
+      left: 50%;
+      bottom: 44px;
+      transform: translateX(-50%);
       text-align: center;
+      color: #FFFFFF;
+      text-shadow: 0 2px 14px rgba(0, 0, 0, 0.55);
+      pointer-events: none;
+      width: 90%;
     }
 
-    .bottom-card-footer {
+    .hero-overlay-title {
+      font-size: clamp(1.3rem, 2.4vw, 1.95rem);
+      font-weight: 400;
+      letter-spacing: -0.01em;
+      margin-bottom: 4px;
+    }
+
+    .hero-overlay-sub {
+      font-size: 0.72rem;
+      letter-spacing: 0.04em;
+      opacity: 0.88;
+    }
+
+    .slider-arrow {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      background: none;
+      border: none;
+      color: rgba(255, 255, 255, 0.75);
+      font-size: 1.6rem;
+      font-weight: 300;
+      padding: 12px 18px;
+      cursor: pointer;
+      transition: color 0.2s ease;
+      z-index: 5;
+    }
+
+    .slider-arrow:hover {
+      color: #FFFFFF;
+    }
+
+    .slider-prev {
+      left: 8px;
+    }
+
+    .slider-next {
+      right: 8px;
+    }
+
+    .slider-dots {
+      position: absolute;
+      bottom: 18px;
+      left: 50%;
+      transform: translateX(-50%);
       display: flex;
-      justify-content: space-between;
-      align-items: center;
-      font-size: 0.68rem;
-      color: #8DA397;
-      border-top: 1px solid rgba(255, 255, 255, 0.08);
-      padding-top: 10px;
+      gap: 6px;
+      z-index: 5;
     }
 
-    .bottom-card-footer a {
-      color: #D8E6DF;
-      text-decoration: none;
+    .slider-dot {
+      width: 16px;
+      height: 2px;
+      background-color: rgba(255, 255, 255, 0.35);
+      border: none;
+      cursor: pointer;
+      transition: background-color 0.2s ease;
     }
 
-    /* Full Note & Exhibitions Drawer Modal */
-    .drawer-overlay {
-      position: fixed;
-      inset: 0;
-      z-index: 100;
-      background: rgba(0, 0, 0, 0.72);
-      backdrop-filter: blur(6px);
-      display: none;
-      justify-content: flex-end;
-      padding: 12px;
+    .slider-dot.active {
+      background-color: #FFFFFF;
     }
 
-    .drawer-overlay.open {
-      display: flex;
+    /* Section Header (Reference Style) */
+    .catalog-section {
+      margin-bottom: 96px;
     }
 
-    .drawer-panel {
-      width: min(580px, 100%);
-      height: 100%;
-      background-color: #151515;
-      border-radius: var(--radius-bento);
-      padding: 26px 28px;
-      overflow-y: auto;
+    .section-head {
+      margin-bottom: 24px;
+    }
+
+    .section-title {
+      font-size: 1.15rem;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      color: var(--text-main);
+      text-transform: uppercase;
+      margin-bottom: 4px;
+    }
+
+    .section-subtitle {
+      font-size: 0.72rem;
+      color: var(--text-light);
+      font-weight: 400;
+    }
+
+    /* 3-Column Editorial Gallery Grid */
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      column-gap: 14px;
+      row-gap: 36px;
+    }
+
+    .gallery-card {
       display: flex;
       flex-direction: column;
-      gap: 22px;
-    }
-
-    .drawer-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      border-bottom: 1px solid #2A2A2A;
-      padding-bottom: 14px;
-    }
-
-    .drawer-top h2 {
-      font-size: 0.85rem;
-      font-weight: 500;
-      letter-spacing: 0.04em;
-      color: var(--accent-yellow);
-    }
-
-    .close-drawer-btn {
-      background: #252525;
-      border: 1px solid #353535;
-      color: #FFFFFF;
-      padding: 5px 10px;
-      border-radius: 7px;
-      font-size: 0.72rem;
       cursor: pointer;
     }
 
-    .note-paragraphs p {
+    .gallery-img-box {
+      width: 100%;
+      aspect-ratio: 3 / 4;
+      background-color: var(--surface-light);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      margin-bottom: 11px;
+    }
+
+    .gallery-img-box img {
+      max-width: 100%;
+      max-height: 100%;
+      width: auto;
+      height: auto;
+      object-fit: contain;
+      transition: transform 0.35s ease;
+    }
+
+    .gallery-card:hover .gallery-img-box img {
+      transform: scale(1.02);
+    }
+
+    .gallery-title {
+      font-size: 0.8rem;
+      font-weight: 500;
+      color: var(--text-main);
+      margin-bottom: 2px;
+    }
+
+    .gallery-caption {
+      font-size: 0.68rem;
+      color: var(--text-light);
+      line-height: 1.45;
+    }
+
+    /* Artist Note Section */
+    .note-content {
+      max-width: 680px;
+      padding-top: 8px;
+    }
+
+    .note-content p {
       font-size: 0.82rem;
-      line-height: 1.82;
-      color: #D8D8D8;
       font-weight: 300;
-      margin-bottom: 16px;
+      line-height: 1.88;
+      color: #222222;
+      margin-bottom: 18px;
     }
 
-    .cv-block {
-      border-top: 1px solid #2A2A2A;
-      padding-top: 18px;
+    .note-content p:last-child {
+      margin-bottom: 0;
     }
 
-    .cv-block h3 {
-      font-size: 0.72rem;
-      letter-spacing: 0.08em;
-      color: var(--text-muted);
-      margin-bottom: 10px;
-      text-transform: uppercase;
+    /* Exhibitions List */
+    .cv-table {
+      max-width: 680px;
+      border-top: 1px solid var(--border-color);
     }
 
-    .cv-block ul {
-      list-style: none;
+    .cv-row {
+      display: grid;
+      grid-template-columns: 100px 1fr;
+      gap: 16px;
+      padding: 15px 0;
+      border-bottom: 1px solid var(--border-color);
+      font-size: 0.78rem;
+      color: #222222;
+      line-height: 1.55;
+    }
+
+    .cv-year {
+      color: var(--text-light);
+      font-weight: 500;
+    }
+
+    .cv-detail {
       display: flex;
       flex-direction: column;
-      gap: 8px;
-      font-size: 0.78rem;
-      color: #CCCCCC;
+      gap: 3px;
     }
 
-    /* Fullscreen Image Lightbox */
+    .cv-title {
+      font-weight: 500;
+      color: var(--text-main);
+    }
+
+    .cv-meta {
+      font-size: 0.7rem;
+      color: var(--text-sub);
+    }
+
+    /* Footer */
+    footer {
+      margin-top: 64px;
+      padding-top: 24px;
+      border-top: 1px solid var(--border-color);
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.68rem;
+      color: var(--text-light);
+    }
+
+    footer a {
+      color: var(--text-sub);
+      text-decoration: none;
+    }
+
+    /* Lightbox */
     .lightbox {
       position: fixed;
       inset: 0;
       z-index: 200;
-      background: rgba(10, 10, 10, 0.95);
+      background-color: rgba(255, 255, 255, 0.97);
       display: none;
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      padding: 24px;
+      padding: 28px;
     }
 
     .lightbox.open {
@@ -492,247 +396,280 @@
     }
 
     .lightbox img {
-      max-width: 92vw;
-      max-height: 80vh;
+      max-width: 90vw;
+      max-height: 78vh;
       object-fit: contain;
-      border-radius: 4px;
     }
 
     .lightbox-cap {
-      margin-top: 12px;
-      font-size: 0.78rem;
-      color: #CCCCCC;
+      margin-top: 14px;
+      font-size: 0.76rem;
+      color: var(--text-sub);
       text-align: center;
     }
 
+    .lightbox-close {
+      position: absolute;
+      top: 20px;
+      right: 28px;
+      background: none;
+      border: none;
+      font-size: 0.75rem;
+      letter-spacing: 0.06em;
+      color: var(--text-main);
+      cursor: pointer;
+    }
+
     /* Mobile / Tablet Responsive */
-    @media (max-width: 960px) {
-      .bento-shell {
+    @media (max-width: 860px) {
+      .top-header {
+        padding: 0 18px;
+      }
+
+      .side-nav {
+        position: sticky;
+        top: 58px;
+        left: 0;
+        width: 100%;
+        background-color: rgba(255, 255, 255, 0.96);
+        border-bottom: 1px solid var(--border-color);
+        padding: 10px 18px;
+      }
+
+      .side-nav ul {
+        flex-direction: row;
+        gap: 18px;
+        overflow-x: auto;
+      }
+
+      .main-container {
+        margin-left: 0;
+        padding: 72px 18px 80px;
+      }
+
+      .hero-banner {
+        height: 44vh;
+        min-height: 280px;
+        margin-bottom: 56px;
+      }
+
+      .gallery-grid {
+        grid-template-columns: repeat(2, 1fr);
+        column-gap: 10px;
+        row-gap: 28px;
+      }
+
+      .cv-row {
         grid-template-columns: 1fr;
-        height: auto;
-        padding: 10px;
-      }
-
-      .left-panel {
-        min-height: auto;
-        padding: 16px 18px;
-      }
-
-      .left-bg-img {
-        max-height: 52vh;
-      }
-
-      .left-bottom-bar {
-        flex-direction: column;
-        align-items: flex-start;
-        gap: 10px;
-      }
-
-      .top-card-header {
-        flex-direction: column-reverse;
-        gap: 14px;
-      }
-
-      .meta-table {
-        grid-template-columns: 82px 1fr;
-        font-size: 0.62rem;
+        gap: 6px;
       }
     }
   </style>
 </head>
 <body>
 
-  <div class="bento-shell">
-    <!-- Left Main Visual Panel -->
-    <section class="left-panel">
-      <div class="left-top-bar">
-        <a href="#top" class="studio-wordmark">kim<span>*</span>ryunyoung</a>
-        <button class="glass-pill-btn" onclick="openLightbox()">Full View ↗</button>
+  <!-- Top Minimal Header -->
+  <header class="top-header">
+    <a href="#main" class="site-logo">KIM RYUNYOUNG</a>
+    <div class="top-utility">
+      <a href="#works">ARCHIVE</a>
+      <a href="https://instagram.com/ryun9_1" target="_blank" rel="noopener noreferrer">INSTAGRAM</a>
+      <button onclick="openLightbox(currentSlide)">VIEW</button>
+    </div>
+  </header>
+
+  <!-- Left Fixed Vertical Navigation -->
+  <nav class="side-nav" aria-label="Primary Navigation">
+    <ul>
+      <li><a href="#main" class="active">MAIN</a></li>
+      <li><a href="#works">WORKS</a></li>
+      <li><a href="#about">ARTIST NOTE</a></li>
+      <li><a href="#exhibitions">EXHIBITIONS</a></li>
+    </ul>
+  </nav>
+
+  <!-- Main Content -->
+  <main class="main-container">
+
+    <!-- Main Hero Slider -->
+    <section id="main" class="hero-banner">
+      <button class="slider-arrow slider-prev" onclick="changeSlide(-1)" aria-label="Previous">‹</button>
+      <img id="hero-img" class="hero-slide-img" src="IMG_3110.jpeg" alt="무제 (모순의 궤적 I)" onclick="openLightbox(currentSlide)">
+      <div class="hero-overlay-text">
+        <h1 id="hero-title" class="hero-overlay-title">무제 (모순의 궤적 I)</h1>
+        <p id="hero-sub" class="hero-overlay-sub">2026 · Oil on Wood Panel · 145.5 × 178.8 cm</p>
       </div>
+      <button class="slider-arrow slider-next" onclick="changeSlide(1)" aria-label="Next">›</button>
 
-      <div class="artwork-stage" onclick="openLightbox()" style="cursor: zoom-in;">
-        <img id="main-artwork-img" class="left-bg-img" src="IMG_3110.jpeg" alt="무제 (모순의 궤적 I)">
-      </div>
-
-      <div class="left-bottom-bar">
-        <div class="active-work-caption">
-          <span id="active-index" class="active-work-index">01 / 05</span>
-          <h2 id="active-title" class="active-work-title">무제 (모순의 궤적 I)</h2>
-          <p id="active-meta" class="active-work-meta">2026, Oil on Wood Panel, 145.5 × 178.8 cm</p>
-        </div>
-
-        <div class="work-switcher" aria-label="Select Artwork">
-          <button class="thumb-btn active" onclick="selectWork(0)">01</button>
-          <button class="thumb-btn" onclick="selectWork(1)">02</button>
-          <button class="thumb-btn" onclick="selectWork(2)">03</button>
-          <button class="thumb-btn" onclick="selectWork(3)">04</button>
-          <button class="thumb-btn" onclick="selectWork(4)">05</button>
-        </div>
+      <div class="slider-dots">
+        <button class="slider-dot active" onclick="goToSlide(0)" aria-label="Slide 1"></button>
+        <button class="slider-dot" onclick="goToSlide(1)" aria-label="Slide 2"></button>
+        <button class="slider-dot" onclick="goToSlide(2)" aria-label="Slide 3"></button>
+        <button class="slider-dot" onclick="goToSlide(3)" aria-label="Slide 4"></button>
+        <button class="slider-dot" onclick="goToSlide(4)" aria-label="Slide 5"></button>
       </div>
     </section>
 
-    <!-- Right Stacked Panels -->
-    <div class="right-column">
-      <!-- Top Dark Editorial Card -->
-      <section class="right-top-card">
-        <div class="top-card-header">
-          <div class="intro-summary">
-            <p>나의 작업은 작품에 거창하고 명확한 의미를 담아야 한다는 개념적 압박에서 벗어나는 것에서 출발했다. 정통 정신분석학적 무의식이라는 관념을 내려놓고, 대신 ‘비계획성, 즉흥성, 연쇄적 반응’이라는 현실적 개념으로 시선을 전환했다.</p>
-            <p>통제를 버리려 하면서도 결국 화면 위에서 선택하고 기록하게 되는 이 역설적인 간극이야말로 내 작업의 출발점이자 가장 중요한 질문이다.</p>
-          </div>
-
-          <div class="badge-group">
-            <a href="https://instagram.com/ryun9_1" target="_blank" rel="noopener noreferrer" class="badge-yellow" title="Instagram">KR*</a>
-            <button class="badge-dark" onclick="toggleDrawer(true)">⌘ Note</button>
-            <a href="https://instagram.com/ryun9_1" target="_blank" rel="noopener noreferrer" class="badge-dark" title="Contact">✉</a>
-          </div>
-        </div>
-
-        <div class="meta-table">
-          <span class="meta-key">ARTIST</span>
-          <span class="meta-val">KIM RYUNYOUNG (김륜영)</span>
-          <span class="meta-key">FIELD</span>
-          <span class="meta-val">FINE ART, PAINTING</span>
-          <span class="meta-key">EXHIBITIONS</span>
-          <span class="meta-val">CAN WE GO CRAZY? / 제59회 졸업전시 《좌표 없는 점들》</span>
-          <span class="meta-key">YEAR</span>
-          <span class="meta-val">2026</span>
-        </div>
-
-        <div class="editorial-headline">
-          <h1>Kim Ryunyoung</h1>
-          <p>Trajectories of contradiction between spontaneous gesture and control</p>
-        </div>
-      </section>
-
-      <!-- Bottom Green Archive Index Panel -->
-      <section class="right-bottom-card">
-        <div class="bottom-card-head">
-          <span class="bottom-card-label">Selected Works (01 — 05)</span>
-          <button class="glass-pill-btn" onclick="toggleDrawer(true)">Read Full Statement →</button>
-        </div>
-
-        <div class="mini-grid">
-          <div class="mini-item active" onclick="selectWork(0)">
-            <div class="mini-thumb-box"><img src="IMG_3110.jpeg" alt="01"></div>
-            <span class="mini-num">01</span>
-          </div>
-          <div class="mini-item" onclick="selectWork(1)">
-            <div class="mini-thumb-box"><img src="IMG_3107.jpeg" alt="02"></div>
-            <span class="mini-num">02</span>
-          </div>
-          <div class="mini-item" onclick="selectWork(2)">
-            <div class="mini-thumb-box"><img src="IMG_3106.jpeg" alt="03"></div>
-            <span class="mini-num">03</span>
-          </div>
-          <div class="mini-item" onclick="selectWork(3)">
-            <div class="mini-thumb-box"><img src="IMG_3105.jpeg" alt="04"></div>
-            <span class="mini-num">04</span>
-          </div>
-          <div class="mini-item" onclick="selectWork(4)">
-            <div class="mini-thumb-box"><img src="IMG_3227.jpeg" alt="05"></div>
-            <span class="mini-num">05</span>
-          </div>
-        </div>
-
-        <div class="bottom-card-footer">
-          <span>© 2026 KIM RYUNYOUNG</span>
-          <a href="https://instagram.com/ryun9_1" target="_blank" rel="noopener noreferrer">Instagram @ryun9_1 ↗</a>
-        </div>
-      </section>
-    </div>
-  </div>
-
-  <!-- Artist Note & CV Slide-over Drawer -->
-  <div class="drawer-overlay" id="note-drawer" onclick="if(event.target===this) toggleDrawer(false)">
-    <div class="drawer-panel">
-      <div class="drawer-top">
-        <h2>ARTIST NOTE — 작가 노트</h2>
-        <button class="close-drawer-btn" onclick="toggleDrawer(false)">Close ✕</button>
+    <!-- Works 3-Column Grid -->
+    <section id="works" class="catalog-section">
+      <div class="section-head">
+        <h2 class="section-title">WORKS</h2>
+        <p class="section-subtitle">2026 회화 작업 아카이브를 소개합니다.</p>
       </div>
 
-      <div class="note-paragraphs">
+      <div class="gallery-grid">
+        <article class="gallery-card" onclick="openLightbox(0)">
+          <div class="gallery-img-box">
+            <img src="IMG_3110.jpeg" alt="무제 (모순의 궤적 I)">
+          </div>
+          <h3 class="gallery-title">무제 (모순의 궤적 I)</h3>
+          <p class="gallery-caption">2026, Oil on Wood Panel, 145.5 × 178.8 cm</p>
+        </article>
+
+        <article class="gallery-card" onclick="openLightbox(1)">
+          <div class="gallery-img-box">
+            <img src="IMG_3107.jpeg" alt="무제 (모순의 궤적 II)">
+          </div>
+          <h3 class="gallery-title">무제 (모순의 궤적 II)</h3>
+          <p class="gallery-caption">2026, Oil on Canvas, 117.0 × 91.0 cm</p>
+        </article>
+
+        <article class="gallery-card" onclick="openLightbox(2)">
+          <div class="gallery-img-box">
+            <img src="IMG_3106.jpeg" alt="무제 (모순의 궤적 III)">
+          </div>
+          <h3 class="gallery-title">무제 (모순의 궤적 III)</h3>
+          <p class="gallery-caption">2026, Oil on Canvas, 117.0 × 91.0 cm</p>
+        </article>
+
+        <article class="gallery-card" onclick="openLightbox(3)">
+          <div class="gallery-img-box">
+            <img src="IMG_3105.jpeg" alt="무제 (모순의 궤적 IV)">
+          </div>
+          <h3 class="gallery-title">무제 (모순의 궤적 IV)</h3>
+          <p class="gallery-caption">2026, Oil on Canvas, 117.0 × 91.0 cm</p>
+        </article>
+
+        <article class="gallery-card" onclick="openLightbox(4)">
+          <div class="gallery-img-box">
+            <img src="IMG_3227.jpeg" alt="무제 (모순의 궤적 V)">
+          </div>
+          <h3 class="gallery-title">무제 (모순의 궤적 V)</h3>
+          <p class="gallery-caption">2026, Oil on Canvas, 53.0 × 65.0 cm</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- Artist Note -->
+    <section id="about" class="catalog-section">
+      <div class="section-head">
+        <h2 class="section-title">ARTIST NOTE</h2>
+        <p class="section-subtitle">비계획성·즉흥성·연쇄적 반응과 여백의 긴장</p>
+      </div>
+
+      <div class="note-content">
         <p>나의 작업은 작품에 거창하고 명확한 의미를 담아야 한다는 개념적 압박에서 벗어나는 것에서 출발했다. 탈출구로 선택한 방법은 ‘무의식’ 상태에서의 드로잉이었으나, 붓을 잡고 색을 고르는 매 순간 수많은 판단과 의도적 통제가 개입함을 자각하며 진정한 무의식이란 회화에서 불가능하다는 결론에 도달했다. 이 한계를 마주하며 정통 정신분석학적 무의식이라는 관념을 내려놓고, 대신 ‘비계획성, 즉흥성, 연쇄적 반응’이라는 현실적 개념으로 시선을 전환하게 되었다. 통제를 버리려 하면서도 결국 화면 위에서 선택하고 기록하게 되는 이 역설적인 간극이야말로 내 작업의 진정한 출발점이자 가장 중요한 질문이다.</p>
         <p>화면 위에는 우연히 그어진 비계획적인 붓질의 궤적과 이를 수습하거나 엮어내려는 의도적인 형상들이 공존한다. 비통제적인 즉흥성으로 시작된 선과 붓질은 화면 속에서 다른 요소들과 연쇄 반응을 일으키며 또 다른 구도와 형태를 만들어낸다. 자유로운 붓질과 여백의 배치가 관람객에게는 하나의 다듬어진 형식으로 다가가지만, 이는 통제와 비통제가 팽팽하게 대립하고 타협한 결과물이다. 관람객은 화면 위에서 정돈된 조형성 뒤에 숨은 즉흥적 흔적들과, 의도적으로 남겨진 모순적인 감각의 층위들을 시각적으로 확인하게 된다.</p>
         <p>작업 과정은 생각과 감정의 굴레를 덜어내는 신체적 행위의 연속이다. 물감을 바르고 붓을 움직이는 행위 자체에 집중하면서, 화면 위에서 일어나는 비통제적 요소와 작가로서의 통제 욕구 사이의 균형을 시험한다. 재료가 지닌 질감과 우연히 발생한 흔적들은 단순히 감정을 기록하거나 치유하는 도구를 넘어, 그 자체로 의미를 대면하는 매개체가 된다. 무의식에 막연히 기대어 붓을 놓는 것이 아니라 "왜 여기서 작업을 멈추는가?"에 대한 나만의 명확한 기준을 세우며, 행위의 순간마다 개입하는 의도를 경계하고 덜어내는 실험을 반복한다.</p>
         <p>이번 작업은 그간 습관적으로 당연시해왔던 회화적 개념들을 근본부터 재정립하려는 고민의 연장선에 있다. 과거 삶의 전환점이 되었던 사건들과 피할 수 없었던 고민의 시간들을 글로 적어 내리던 사유의 흔적들이 이번 평면 회화의 단단한 기반이 되었다. 이전 작업이 복잡한 생각이나 감정을 언어화하거나 직관적으로 담아내려 했다면, 이번 작업은 오히려 그 생각을 비워내고 언어로 표현하기 모호한 감각의 잔여물들을 화면 위에 시각적 영토로 구축해 낸 점에서 중요한 변화를 가진다.</p>
         <p>나는 이 작업을 통해 통제를 포기하려는 시도가 어떻게 화면 위에서 또 다른 통제와 형식을 만들어내는지, 그리고 그 역설 속에서 작가 고유의 언어가 어떻게 형성되는지 탐구하고자 한다. 관람객들이 이 작품을 마주할 때 거창한 개념적 해석에 갇히기보다, 생각을 덜어내고 붓 끝이 남긴 우연과 필연의 궤적 그 자체를 온전히 대면해보기를 제안한다. 화면 위 모순된 층위들이 전달하는 감각의 잔여를 각자의 방식으로 열어두고 감상할 수 있기를 바란다.</p>
       </div>
+    </section>
 
-      <div class="cv-block">
-        <h3>Exhibitions (2026)</h3>
-        <ul>
-          <li>상명대학교 조형예술학과 창작드로잉 단체전 《Can We Go Crazy?》, 미술가정관 1F 스페이스 제로</li>
-          <li>2026 상명대학교 조형예술전공 제59회 졸업전시 《좌표 없는 점들》, 미래백년관 B1 월해·밀레홀 · 미술가정관 1F 스페이스 제로</li>
-        </ul>
+    <!-- Exhibitions -->
+    <section id="exhibitions" class="catalog-section">
+      <div class="section-head">
+        <h2 class="section-title">EXHIBITIONS</h2>
+        <p class="section-subtitle">전시 이력</p>
       </div>
-    </div>
-  </div>
 
-  <!-- Fullscreen Artwork Lightbox -->
+      <div class="cv-table">
+        <div class="cv-row">
+          <span class="cv-year">2026.11.16–11.30</span>
+          <div class="cv-detail">
+            <span class="cv-title">단체전 《비정형 프로토콜 ATYPICAL PROTOCOL》</span>
+            <span class="cv-meta">의왕스마트시티퀀텀 (경기도 의왕시 광진말로 54)</span>
+          </div>
+        </div>
+        <div class="cv-row">
+          <span class="cv-year">2026</span>
+          <div class="cv-detail">
+            <span class="cv-title">2026 상명대학교 조형예술전공 제59회 졸업전시 《좌표 없는 점들》</span>
+            <span class="cv-meta">미래백년관 B1 월해·밀레홀 · 미술가정관 1F 스페이스 제로</span>
+          </div>
+        </div>
+        <div class="cv-row">
+          <span class="cv-year">2026</span>
+          <div class="cv-detail">
+            <span class="cv-title">상명대학교 조형예술학과 창작드로잉 단체전 《Can We Go Crazy?》</span>
+            <span class="cv-meta">미술가정관 1F 스페이스 제로</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      <span>© 2026 KIM RYUNYOUNG</span>
+      <a href="https://instagram.com/ryun9_1" target="_blank" rel="noopener noreferrer">@ryun9_1</a>
+    </footer>
+  </main>
+
+  <!-- Lightbox Modal -->
   <div class="lightbox" id="lightbox" onclick="closeLightbox()">
+    <button class="lightbox-close" onclick="closeLightbox()">CLOSE ✕</button>
     <img id="lightbox-img" src="IMG_3110.jpeg" alt="">
-    <p id="lightbox-cap" class="lightbox-cap">무제 (모순의 궤적 I) — 2026, Oil on Wood Panel, 145.5 × 178.8 cm</p>
+    <p id="lightbox-cap" class="lightbox-cap"></p>
   </div>
 
   <script>
     const works = [
       {
         src: 'IMG_3110.jpeg',
-        index: '01 / 05',
         title: '무제 (모순의 궤적 I)',
-        meta: '2026, Oil on Wood Panel, 145.5 × 178.8 cm'
+        meta: '2026 · Oil on Wood Panel · 145.5 × 178.8 cm'
       },
       {
         src: 'IMG_3107.jpeg',
-        index: '02 / 05',
         title: '무제 (모순의 궤적 II)',
-        meta: '2026, Oil on Canvas, 117.0 × 91.0 cm'
+        meta: '2026 · Oil on Canvas · 117.0 × 91.0 cm'
       },
       {
         src: 'IMG_3106.jpeg',
-        index: '03 / 05',
         title: '무제 (모순의 궤적 III)',
-        meta: '2026, Oil on Canvas, 117.0 × 91.0 cm'
+        meta: '2026 · Oil on Canvas · 117.0 × 91.0 cm'
       },
       {
         src: 'IMG_3105.jpeg',
-        index: '04 / 05',
         title: '무제 (모순의 궤적 IV)',
-        meta: '2026, Oil on Canvas, 117.0 × 91.0 cm'
+        meta: '2026 · Oil on Canvas · 117.0 × 91.0 cm'
       },
       {
         src: 'IMG_3227.jpeg',
-        index: '05 / 05',
         title: '무제 (모순의 궤적 V)',
-        meta: '2026, Oil on Canvas, 53.0 × 65.0 cm'
+        meta: '2026 · Oil on Canvas · 53.0 × 65.0 cm'
       }
     ];
 
-    let currentIdx = 0;
+    let currentSlide = 0;
 
-    function selectWork(idx) {
-      currentIdx = idx;
+    function goToSlide(idx) {
+      currentSlide = (idx + works.length) % works.length;
+      const w = works[currentSlide];
+      document.getElementById('hero-img').src = w.src;
+      document.getElementById('hero-title').textContent = w.title;
+      document.getElementById('hero-sub').textContent = w.meta;
+
+      document.querySelectorAll('.slider-dot').forEach((dot, i) => {
+        dot.classList.toggle('active', i === currentSlide);
+      });
+    }
+
+    function changeSlide(step) {
+      goToSlide(currentSlide + step);
+    }
+
+    function openLightbox(idx) {
       const w = works[idx];
-      document.getElementById('main-artwork-img').src = w.src;
-      document.getElementById('active-index').textContent = w.index;
-      document.getElementById('active-title').textContent = w.title;
-      document.getElementById('active-meta').textContent = w.meta;
-
-      document.querySelectorAll('.thumb-btn').forEach((btn, i) => {
-        btn.classList.toggle('active', i === idx);
-      });
-      document.querySelectorAll('.mini-item').forEach((item, i) => {
-        item.classList.toggle('active', i === idx);
-      });
-    }
-
-    function toggleDrawer(open) {
-      document.getElementById('note-drawer').classList.toggle('open', open);
-    }
-
-    function openLightbox() {
-      const w = works[currentIdx];
       document.getElementById('lightbox-img').src = w.src;
       document.getElementById('lightbox-cap').textContent = `${w.title} — ${w.meta}`;
       document.getElementById('lightbox').classList.add('open');
